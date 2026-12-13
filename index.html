@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa's Snowy Puzzle Adventure | Girls Who Code</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="day-mode">
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <button class="nav-link" data-nav="view-home">Home</button>
+    <div class="nav-right">
+      <span id="nav-user-badge" class="user-badge hidden"></span>
+      <button class="nav-link" id="nav-login-btn" data-nav="view-auth">Login</button>
+      <button class="nav-link" id="nav-register-btn" data-nav="view-auth">Register</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ==========================================
+         VIEW 1: HOMEPAGE
+         ========================================== -->
+    <section id="view-home" class="view active">
+      <div class="ribbon-banner">CHRISTMAS BANNER</div>
+      <h1 class="hero-title">Santa’s Snowy<br />Puzzle Adventure</h1>
+      <p class="hero-subtitle">Created by Girls Who Code</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-crimson" data-nav="view-select">Start Playing</button>
+        <button class="btn btn-blush" id="btn-how-to-play">How to Play</button>
+      </div>
+
+      <div id="how-to-play-card" class="info-card hidden">
+        <h3>How to Play</h3>
+        <ul>
+          <li><strong>Slide Tiles:</strong> Click any highlighted tile in the same row or column as the empty space (or use Arrow keys) to slide tiles into numerical order.</li>
+          <li><strong>Difficulty & Adaptive Mode:</strong> Choose Easy, Normal, Hard, or Adaptive. Adaptive starts at Normal and uses the last 3 completed runs in this visit (abandoned runs do not count).</li>
+          <li><strong>Magic Hints & Previews:</strong> Use limited hints to highlight a movable tile, or preview the solved board briefly.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: LOGIN AND REGISTRATION
+         ========================================== -->
+    <section id="view-auth" class="view">
+      <h2 class="section-heading">Login and Registration</h2>
+      <div class="auth-grid">
+        <form id="login-form" class="pink-panel">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" required autocomplete="username" />
+
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required autocomplete="current-password" />
+
+          <button type="submit" class="btn btn-crimson full-width">Login</button>
+        </form>
+
+        <form id="register-form" class="pink-panel">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" required autocomplete="username" />
+
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required autocomplete="email" />
+
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" required autocomplete="new-password" />
+
+          <button type="submit" class="btn btn-crimson full-width">Register</button>
+        </form>
+
+        <div class="pink-panel validation-panel">
+          <h3>Validation message</h3>
+          <p id="auth-message" aria-live="polite">
+            Enter your credentials to log in or create a new player account. Guest play is also available.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: PUZZLE SELECTION
+         ========================================== -->
+    <section id="view-select" class="view">
+      <h2 class="section-heading centered">Choose Your Puzzle</h2>
+
+      <!-- Three Puzzle Themes -->
+      <div class="theme-cards" role="radiogroup" aria-label="Puzzle Theme">
+        <button type="button" class="theme-card active" data-theme="gift-shop">
+          <span class="theme-title">Santa's Gift Shop</span>
+          <div class="theme-preview">🎁 🧸 🚂</div>
+        </button>
+
+        <button type="button" class="theme-card" data-theme="winter-wonderland">
+          <span class="theme-title">Winter Wonderland</span>
+          <div class="theme-preview">❄️ ⛄ 🌲</div>
+        </button>
+
+        <button type="button" class="theme-card" data-theme="gingerbread-village">
+          <span class="theme-title">Gingerbread Village</span>
+          <div class="theme-preview">🍪 🏠 🍬</div>
+        </button>
+      </div>
+
+      <!-- Board Size Selector -->
+      <div class="selector-group">
+        <label class="group-label">Board size</label>
+        <div class="size-pills" role="radiogroup" aria-label="Board Size">
+          <button type="button" class="size-pill" data-size="3">3×3</button>
+          <button type="button" class="size-pill active" data-size="4">4×4</button>
+          <button type="button" class="size-pill" data-size="6">6×6</button>
+          <button type="button" class="size-pill" data-size="8">8×8</button>
+          <button type="button" class="size-pill" data-size="10">10×10</button>
+        </div>
+      </div>
+
+      <!-- Difficulty Mode Selector (Easy / Normal / Hard / Adaptive) -->
+      <div class="selector-group">
+        <label class="group-label">Difficulty mode</label>
+        <div class="difficulty-pills" role="radiogroup" aria-label="Difficulty Mode">
+          <button type="button" class="diff-pill" data-diff-mode="Easy">Easy</button>
+          <button type="button" class="diff-pill" data-diff-mode="Normal">Normal</button>
+          <button type="button" class="diff-pill" data-diff-mode="Hard">Hard</button>
+          <button type="button" class="diff-pill active" data-diff-mode="Adaptive">Adaptive</button>
+        </div>
+        <p id="adaptive-rule-note" class="helper-note">
+          Adaptive Note: Normal. Uses moves and shuffle steps from the last 3 completed runs in this visit; shuffle depth is not an optimal-distance estimate.
+        </p>
+      </div>
+
+      <!-- Active / Recommended Difficulty Banner -->
+      <div class="recommended-bar">
+        <span>Active difficulty</span>
+        <span id="recommended-difficulty-badge" class="diff-badge diff-normal">Normal</span>
+      </div>
+
+      <div class="centered-action">
+        <button type="button" id="btn-start-puzzle" class="btn btn-crimson btn-large">Start Puzzle</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 4: GAME PAGE
+         ========================================== -->
+    <section id="view-game" class="view">
+      <div class="ribbon-banner">Santa's Snowy Puzzle Adventure</div>
+
+      <div class="game-layout">
+        <!-- Left Stats Column -->
+        <aside class="game-stats">
+          <div class="stat-box">
+            <span class="stat-label">Timer</span>
+            <span id="stat-timer" class="stat-value">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Moves</span>
+            <span id="stat-moves" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Hints remaining</span>
+            <span id="stat-hints" class="stat-value">3</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Difficulty</span>
+            <span id="stat-difficulty" class="diff-badge diff-normal">Normal</span>
+          </div>
+        </aside>
+
+        <!-- Center Puzzle Board -->
+        <div class="board-wrapper">
+          <div
+            id="puzzle-board"
+            class="puzzle-grid theme-gift-shop"
+            role="grid"
+            aria-label="Sliding Puzzle Board"
+          ></div>
+          <p id="game-feedback" class="sr-only" aria-live="polite"></p>
+        </div>
+
+        <!-- Right Controls Column -->
+        <aside class="game-controls">
+          <button type="button" id="btn-shuffle" class="btn btn-crimson full-width">Shuffle</button>
+          <button type="button" id="btn-reset" class="btn btn-crimson full-width">Reset</button>
+          <button type="button" id="btn-hint" class="btn btn-crimson full-width">Magic Hint</button>
+          <button type="button" id="btn-preview" class="btn btn-crimson full-width">Preview Board</button>
+          <button type="button" id="btn-abandon" class="btn btn-outline-crimson full-width">Abandon Run</button>
+
+          <div class="toggles-box">
+            <label class="toggle-row">
+              <span>Music</span>
+              <input type="checkbox" id="toggle-music" />
+              <span class="slider"></span>
+            </label>
+            <label class="toggle-row">
+              <span>Day / Night</span>
+              <input type="checkbox" id="toggle-night" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 5: COMPLETION RESULTS
+         ========================================== -->
+    <section id="view-results" class="view">
+      <div class="ribbon-banner">Puzzle Complete!</div>
+      <div class="results-card pink-panel">
+        <h2 id="result-headline">🎄 Festive Victory! 🎄</h2>
+        <p id="result-achievement" class="achievement-pill">Achievement Unlocked: Winter Solver</p>
+
+        <div class="results-metrics">
+          <div><strong>Mode:</strong> <span id="res-mode">Santa's Gift Shop</span></div>
+          <div><strong>Board Size:</strong> <span id="res-size">4×4</span></div>
+          <div><strong>Total Moves:</strong> <span id="res-moves">0</span></div>
+          <div><strong>Completion Time:</strong> <span id="res-time">00:00</span></div>
+          <div><strong>Previous Difficulty:</strong> <span id="res-prev-diff" class="diff-badge diff-normal">Normal</span></div>
+          <div><strong>Next Difficulty:</strong> <span id="res-next-diff" class="diff-badge diff-normal">Normal</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-crimson" data-nav="view-leaderboard">View Leaderboard & Analytics</button>
+          <button type="button" class="btn btn-crimson" data-nav="view-select">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 6: LEADERBOARD AND ANALYTICS
+         ========================================== -->
+    <section id="view-leaderboard" class="view">
+      <div class="ribbon-banner">Leaderboard and Analytics</div>
+
+      <div class="analytics-layout">
+        <div class="table-container">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player name</th>
+                <th>Puzzle mode</th>
+                <th>Moves</th>
+                <th>Completion time</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+
+        <div class="analytics-cards">
+          <div class="stat-box">
+            <span class="stat-label">Completed games</span>
+            <span id="ana-completed" class="stat-value green-text">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Average moves</span>
+            <span id="ana-avg-moves" class="stat-value green-text">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Average time</span>
+            <span id="ana-avg-time" class="stat-value green-text">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Recommended next difficulty</span>
+            <span id="ana-next-diff" class="diff-badge diff-normal">Normal</span>
+          </div>
+
+          <button type="button" class="btn btn-crimson full-width span-two" data-nav="view-select">
+            Play Again
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="snowy-footer" aria-hidden="true"></div>
+  <div id="celebration-layer" aria-hidden="true"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
