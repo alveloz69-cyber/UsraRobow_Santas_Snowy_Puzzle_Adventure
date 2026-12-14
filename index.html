@@ -18,11 +18,9 @@
   </header>
 
   <main class="app-container">
-    <!-- ==========================================
-         VIEW 1: HOMEPAGE
-         ========================================== -->
+    <!-- VIEW 1: HOMEPAGE -->
     <section id="view-home" class="view active">
-      <div class="ribbon-banner">CHRISTMAS BANNER</div>
+      <div class="ribbon-banner christmas-banner">🎄 Christmas Wonderland 🎄</div>
       <h1 class="hero-title">Santa’s Snowy<br />Puzzle Adventure</h1>
       <p class="hero-subtitle">Created by Girls Who Code</p>
 
@@ -41,9 +39,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         VIEW 2: LOGIN AND REGISTRATION
-         ========================================== -->
+    <!-- VIEW 2: LOGIN AND REGISTRATION -->
     <section id="view-auth" class="view">
       <h2 class="section-heading">Login and Registration</h2>
       <div class="auth-grid">
@@ -61,9 +57,6 @@
           <label for="reg-username">Username</label>
           <input type="text" id="reg-username" required autocomplete="username" />
 
-          <label for="reg-email">Email</label>
-          <input type="email" id="reg-email" required autocomplete="email" />
-
           <label for="reg-password">Password</label>
           <input type="password" id="reg-password" required autocomplete="new-password" />
 
@@ -79,13 +72,10 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         VIEW 3: PUZZLE SELECTION
-         ========================================== -->
+    <!-- VIEW 3: PUZZLE SELECTION -->
     <section id="view-select" class="view">
       <h2 class="section-heading centered">Choose Your Puzzle</h2>
 
-      <!-- Three Puzzle Themes -->
       <div class="theme-cards" role="radiogroup" aria-label="Puzzle Theme">
         <button type="button" class="theme-card active" data-theme="gift-shop">
           <span class="theme-title">Santa's Gift Shop</span>
@@ -115,7 +105,7 @@
         </div>
       </div>
 
-      <!-- Difficulty Mode Selector (Easy / Normal / Hard / Adaptive) -->
+      <!-- Difficulty Mode Selector -->
       <div class="selector-group">
         <label class="group-label">Difficulty mode</label>
         <div class="difficulty-pills" role="radiogroup" aria-label="Difficulty Mode">
@@ -129,7 +119,6 @@
         </p>
       </div>
 
-      <!-- Active / Recommended Difficulty Banner -->
       <div class="recommended-bar">
         <span>Active difficulty</span>
         <span id="recommended-difficulty-badge" class="diff-badge diff-normal">Normal</span>
@@ -140,14 +129,11 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         VIEW 4: GAME PAGE
-         ========================================== -->
+    <!-- VIEW 4: GAME PAGE -->
     <section id="view-game" class="view">
       <div class="ribbon-banner">Santa's Snowy Puzzle Adventure</div>
 
       <div class="game-layout">
-        <!-- Left Stats Column -->
         <aside class="game-stats">
           <div class="stat-box">
             <span class="stat-label">Timer</span>
@@ -167,7 +153,6 @@
           </div>
         </aside>
 
-        <!-- Center Puzzle Board -->
         <div class="board-wrapper">
           <div
             id="puzzle-board"
@@ -178,7 +163,6 @@
           <p id="game-feedback" class="sr-only" aria-live="polite"></p>
         </div>
 
-        <!-- Right Controls Column -->
         <aside class="game-controls">
           <button type="button" id="btn-shuffle" class="btn btn-crimson full-width">Shuffle</button>
           <button type="button" id="btn-reset" class="btn btn-crimson full-width">Reset</button>
@@ -202,9 +186,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         VIEW 5: COMPLETION RESULTS
-         ========================================== -->
+    <!-- VIEW 5: COMPLETION RESULTS -->
     <section id="view-results" class="view">
       <div class="ribbon-banner">Puzzle Complete!</div>
       <div class="results-card pink-panel">
@@ -227,9 +209,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         VIEW 6: LEADERBOARD AND ANALYTICS
-         ========================================== -->
+    <!-- VIEW 6: LEADERBOARD AND ANALYTICS -->
     <section id="view-leaderboard" class="view">
       <div class="ribbon-banner">Leaderboard and Analytics</div>
 
