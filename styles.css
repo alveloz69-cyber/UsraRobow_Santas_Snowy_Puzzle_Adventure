@@ -743,3 +743,509 @@
       grid-template-columns: 1fr;
     }
   }
+
+/* =========================================================
+   FESTIVE VISUAL POLISH
+   These overrides refresh the existing design without
+   changing the puzzle layout or JavaScript behavior.
+   ========================================================= */
+
+:root {
+  --bg-cream: #fff9ef;
+  --crimson: #b51f35;
+  --crimson-dark: #861629;
+  --evergreen: #145b3b;
+  --blush: #f7dce0;
+  --blush-light: #fff0ed;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 24%, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px),
+    linear-gradient(145deg, #fffaf1 0%, #f8eee5 55%, #f4e4e0 100%);
+  background-size: 90px 90px, 120px 120px, auto;
+}
+
+.top-nav {
+  background: linear-gradient(110deg, #7f1425 0%, #b51f35 52%, #145b3b 100%);
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  box-shadow: 0 5px 18px rgba(65, 20, 25, 0.2);
+  border-bottom: 3px solid #e7bd65;
+}
+
+.nav-link {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.app-container {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Festive Christmas ribbon */
+.ribbon-banner {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, #176443 0%, #0f4d34 48%, #a51d32 100%);
+  color: #fffdf6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.6rem;
+  border: 2px solid #e9c778;
+  border-radius: 5px;
+  box-shadow: 0 7px 0 rgba(99, 20, 32, 0.13), 0 12px 24px rgba(54, 40, 25, 0.16);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  clip-path: none;
+}
+
+.ribbon-banner::before,
+.ribbon-banner::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f6d98e;
+  font-size: 1.35rem;
+  text-shadow: none;
+}
+
+.ribbon-banner::before { left: 1rem; }
+.ribbon-banner::after { right: 1rem; }
+
+.christmas-banner {
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0.08), transparent 35%, rgba(255,255,255,0.08)),
+    linear-gradient(110deg, #0f5639 0%, #19734d 48%, #a51d32 100%);
+  border-color: #f0d28b;
+  box-shadow: 0 8px 0 rgba(113, 22, 38, 0.12), 0 14px 28px rgba(35, 65, 47, 0.2);
+}
+
+.hero-title {
+  color: #a51d32;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+  text-shadow: 1px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.hero-subtitle {
+  color: #176443;
+  letter-spacing: 0.03em;
+}
+
+#view-home {
+  position: relative;
+  padding: clamp(1rem, 3vw, 2rem) 0 2.5rem;
+}
+
+#view-home::before {
+  content: "❄  ✧  ❄  ✧  ❄";
+  display: block;
+  color: #b51f35;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 0.8rem;
+  margin: 0.25rem 0 1.25rem;
+  opacity: 0.7;
+}
+
+.btn {
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(70, 25, 25, 0.12);
+}
+
+.btn:focus-visible,
+.theme-card:focus-visible,
+.size-pill:focus-visible,
+.diff-pill:focus-visible,
+.tile:focus-visible {
+  outline: 3px solid #e7b94f;
+  outline-offset: 3px;
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #bd263d, #94182d);
+}
+
+.btn-blush {
+  background: linear-gradient(135deg, #ffe8e9, #f4cbd2);
+}
+
+.info-card,
+.pink-panel {
+  background: linear-gradient(145deg, rgba(255, 246, 239, 0.98), rgba(248, 220, 224, 0.96));
+  border: 1px solid rgba(165, 29, 50, 0.12);
+  box-shadow: 0 12px 30px rgba(83, 39, 38, 0.09);
+}
+
+.theme-card {
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(45, 35, 25, 0.12);
+}
+
+.theme-card:hover {
+  transform: translateY(-4px);
+  border-color: #e7bd65;
+}
+
+.theme-preview {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.size-pill,
+.diff-pill {
+  border: 1px solid rgba(20, 91, 59, 0.12);
+  box-shadow: 0 3px 8px rgba(50, 35, 25, 0.07);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.size-pill:hover,
+.diff-pill:hover {
+  transform: translateY(-2px);
+}
+
+.recommended-bar {
+  border: 1px solid rgba(20, 91, 59, 0.12);
+  box-shadow: 0 5px 15px rgba(50, 35, 25, 0.06);
+}
+
+.game-layout {
+  background: linear-gradient(145deg, #fff0ed, #f5dfe1);
+  border: 1px solid rgba(165, 29, 50, 0.12);
+  box-shadow: 0 14px 35px rgba(68, 38, 35, 0.1);
+}
+
+.stat-box,
+.toggles-box {
+  border: 1px solid rgba(165, 29, 50, 0.08);
+  box-shadow: 0 4px 12px rgba(64, 35, 30, 0.06);
+}
+
+.board-wrapper {
+  padding: 0.5rem;
+}
+
+.puzzle-grid {
+  box-shadow: 0 10px 24px rgba(35, 40, 35, 0.14);
+}
+
+.tile:not(.empty) {
+  filter: saturate(1.08);
+}
+
+.tile.movable {
+  box-shadow: 0 0 0 3px #f6d36f, 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.results-card {
+  border-radius: 22px;
+}
+
+.leaderboard-table {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 22px rgba(55, 35, 30, 0.08);
+}
+
+.leaderboard-table th {
+  background: linear-gradient(110deg, #176443, #0f4d34);
+  color: #fff;
+}
+
+.leaderboard-table tr:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.snowy-footer {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.35) 65%, transparent 100%);
+}
+
+@media (max-width: 650px) {
+  .top-nav {
+    padding: 0.85rem 1rem;
+  }
+
+  .nav-right {
+    gap: 0.8rem;
+  }
+
+  .ribbon-banner {
+    padding: 0.8rem 2.2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .ribbon-banner::before { left: 0.65rem; }
+  .ribbon-banner::after { right: 0.65rem; }
+
+  .game-layout {
+    padding: 1rem;
+  }
+}
+
+/* =========================================================
+   COMPLETE NIGHT MODE THEME
+   The night-mode class is added to <body> by game.js.
+   These rules theme the entire page, not only the cards.
+   ========================================================= */
+
+body.night-mode {
+  --bg-cream: #101827;
+  --crimson: #d45b70;
+  --crimson-dark: #a9364d;
+  --evergreen: #75c99a;
+  --blush: #202d42;
+  --blush-light: #18263a;
+  --text-dark: #edf3fb;
+  --white: #ffffff;
+
+  background-color: #101827;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(190, 218, 255, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 24%, rgba(190, 218, 255, 0.16) 0 2px, transparent 3px),
+    linear-gradient(145deg, #101827 0%, #17243a 55%, #20283d 100%);
+  color: #edf3fb;
+}
+
+/* Keep the entire page surface dark, including the space around views. */
+body.night-mode .app-container {
+  background: transparent;
+  color: #edf3fb;
+}
+
+body.night-mode .view,
+body.night-mode .view.active {
+  color: #edf3fb;
+}
+
+/* Header and footer */
+body.night-mode .top-nav {
+  background: linear-gradient(110deg, #321a2b 0%, #70283d 52%, #123d35 100%);
+  border-bottom-color: #d8b86c;
+}
+
+body.night-mode .snowy-footer {
+  background: linear-gradient(to top, rgba(12, 20, 34, 0.96) 0%, rgba(12, 20, 34, 0.5) 65%, transparent 100%);
+}
+
+/* Headings, labels, and general text */
+body.night-mode h1,
+body.night-mode h2,
+body.night-mode h3,
+body.night-mode h4,
+body.night-mode p,
+body.night-mode li,
+body.night-mode label,
+body.night-mode strong,
+body.night-mode .section-heading,
+body.night-mode .hero-title,
+body.night-mode .hero-subtitle,
+body.night-mode .group-label,
+body.night-mode .stat-label,
+body.night-mode .toggle-row,
+body.night-mode .validation-panel h3 {
+  color: #edf3fb;
+}
+
+body.night-mode .hero-title,
+body.night-mode .section-heading {
+  color: #ff9aaa;
+}
+
+body.night-mode .hero-subtitle,
+body.night-mode .group-label,
+body.night-mode .stat-label,
+body.night-mode .toggle-row {
+  color: #a8e2bf;
+}
+
+body.night-mode .helper-note {
+  color: #c5d1e2;
+}
+
+/* Panels and large content regions */
+body.night-mode .info-card,
+body.night-mode .pink-panel,
+body.night-mode .results-card,
+body.night-mode .game-layout,
+body.night-mode .recommended-bar,
+body.night-mode .stat-box,
+body.night-mode .toggles-box,
+body.night-mode .analytics-cards .stat-box {
+  background: #202d42;
+  color: #edf3fb;
+  border: 1px solid rgba(173, 198, 230, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+body.night-mode .info-card ul,
+body.night-mode .info-card li {
+  color: #e5edf8;
+}
+
+/* Forms and text fields */
+body.night-mode .auth-grid label {
+  color: #a8e2bf;
+}
+
+body.night-mode input:not([type="checkbox"]),
+body.night-mode textarea,
+body.night-mode select {
+  background: #111d30;
+  color: #f3f6fb;
+  border: 1px solid #536782;
+}
+
+body.night-mode input::placeholder,
+body.night-mode textarea::placeholder {
+  color: #a9b8cc;
+}
+
+body.night-mode input:focus,
+body.night-mode textarea:focus,
+body.night-mode select:focus {
+  outline: 2px solid #e7bd65;
+  outline-offset: 2px;
+}
+
+/* Puzzle selection cards and option buttons */
+body.night-mode .theme-card[data-theme="winter-wonderland"] {
+  background: #263b59;
+  color: #edf5ff;
+}
+
+body.night-mode .size-pill,
+body.night-mode .diff-pill {
+  background: #293951;
+  color: #e8f0fb;
+  border: 1px solid #50627d;
+}
+
+body.night-mode .size-pill.active {
+  background: #a9364d;
+  color: #ffffff;
+  border-color: #f1a4b1;
+}
+
+body.night-mode .diff-pill.active {
+  background: #176344;
+  color: #ffffff;
+  border-color: #8bd7ad;
+}
+
+body.night-mode .recommended-bar {
+  color: #eaf2fc;
+}
+
+/* Keep the colored difficulty badges legible. */
+body.night-mode .diff-badge {
+  color: #ffffff;
+}
+
+/* Results and analytics */
+body.night-mode .results-metrics {
+  background: #142137;
+  color: #edf3fb;
+  border: 1px solid rgba(173, 198, 230, 0.18);
+}
+
+body.night-mode .results-metrics > div,
+body.night-mode .results-metrics strong,
+body.night-mode .results-metrics span:not(.diff-badge) {
+  color: #edf3fb;
+}
+
+body.night-mode .leaderboard-table {
+  background: #202d42;
+  color: #edf3fb;
+}
+
+body.night-mode .leaderboard-table th {
+  background: #174c3b;
+  color: #ffffff;
+}
+
+body.night-mode .leaderboard-table td {
+  color: #eaf1fa;
+  border-bottom: 1px solid #3b4b62;
+}
+
+body.night-mode .leaderboard-table tr:nth-child(even),
+body.night-mode .leaderboard-table tr:nth-child(odd) {
+  background: #202d42;
+}
+
+body.night-mode .leaderboard-table tr:hover {
+  background: #2b3c55;
+}
+
+/* Controls and secondary buttons */
+body.night-mode .btn-blush {
+  background: #34435d;
+  color: #f1f5fb;
+  border: 1px solid #61738d;
+}
+
+body.night-mode .btn-outline-crimson {
+  color: #ff9aaa;
+  border-color: #ff9aaa;
+  background: transparent;
+}
+
+body.night-mode .btn-outline-crimson:hover:not(:disabled) {
+  background: rgba(255, 154, 170, 0.12);
+}
+
+/* Puzzle board surround and empty square; numbered tiles retain their themes. */
+body.night-mode .puzzle-grid {
+  background-color: #111d30;
+  border-color: #7890ad;
+}
+
+body.night-mode .tile.empty {
+  background: #26364d;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+body.night-mode .board-wrapper {
+  color: #edf3fb;
+}
+
+/* Snowflakes should remain visible against the night background. */
+body.night-mode .snowflake {
+  color: #dceaff;
+}
+
+/* Make links and keyboard focus visible in night mode. */
+body.night-mode a {
+  color: #a9d5ff;
+}
+
+body.night-mode button:focus-visible,
+body.night-mode .theme-card:focus-visible,
+body.night-mode .size-pill:focus-visible,
+body.night-mode .diff-pill:focus-visible,
+body.night-mode .tile:focus-visible {
+  outline: 3px solid #f2d27c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  body .app-container,
+  body .pink-panel,
+  body .info-card,
+  body .game-layout,
+  body .stat-box,
+  body .toggles-box,
+  body .recommended-bar,
+  body .results-metrics,
+  body .leaderboard-table {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}
